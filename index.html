@@ -1,14 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Privacy Policy & Terms of Service</title>
+    <meta charset="UTF-8">
+    <title>TikTok API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-  <h1>Terms of Service</h1>
-  <p>This app is for personal use only. By using it, you agree to the developer’s terms.</p>
+    <h1>TikTok API Test App</h1>
+    <p>Sandbox environment demo</p>
 
-  <h1>Privacy Policy</h1>
-  <p>This app does not collect or share personal data beyond TikTok API requirements.</p>
+    <!-- Login Button -->
+    <button id="loginBtn">Login with TikTok</button>
+
+    <!-- Upload Button -->
+    <button id="uploadBtn">Upload Video</button>
+
+    <script>
+        // Replace these with your app credentials (sandbox)
+        const CLIENT_KEY = "YOUR_CLIENT_KEY";
+        const REDIRECT_URI = "https://kvnpmz.github.io/tiktok-test-site/callback";
+
+        document.getElementById("loginBtn").onclick = function() {
+            // Open TikTok OAuth URL for sandbox login
+            const oauthUrl = `https://www.tiktok.com/auth/authorize/?client_key=${CLIENT_KEY}&response_type=code&scope=user.info.basic,video.upload&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&state=demo123`;
+            window.location.href = oauthUrl;
+        };
+
+        document.getElementById("uploadBtn").onclick = function() {
+            alert("This simulates video upload in the sandbox environment.");
+            // Optional: here you can later add real sandbox API call to upload video
+        };
+    </script>
 </body>
 </html>
